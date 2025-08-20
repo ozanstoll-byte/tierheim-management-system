@@ -1,0 +1,24 @@
+run = "npm start"
+entrypoint = "src/index.js"
+
+[packager]
+language = "nodejs"
+
+[packager.features]
+packageSearch = true
+guessImports = true
+enabledForHosting = false
+
+[languages.javascript]
+pattern = "**/{*.js,*.jsx,*.ts,*.tsx}"
+syntax = "javascript"
+
+[languages.javascript.languageServer]
+start = "typescript-language-server --stdio"
+
+[deployment]
+run = ["sh", "-c", "npm start"]
+
+[env]
+REACT_APP_VERSION = "2.0.0"
+REACT_APP_NAME = "Tierheim Management Modern"
